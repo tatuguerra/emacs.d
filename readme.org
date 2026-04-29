@@ -32,30 +32,19 @@ Sometimes there is a error on Emacs startup, so this following configs will enab
 #+begin_src elisp
   (load-theme 'misterioso)
 #+end_src
-** Mac OS
+** Windows
 #+begin_src elisp
-  (when (eq system-type 'darwin)
-    (add-to-list 'default-frame-alist '(undecorated . t))
-    (setq mac-option-modifier 'alt)
-    (setq mac-command-modifier 'meta)
+  (when (eq system-type 'windows-nt)
+  ;; Evita que Windows capture la tecla 'Win' para abrir el menú de inicio
+  (setq w32-pass-lwindow-to-system nil)
+  (setq w32-pass-rwindow-to-system nil)
 
-    ;; Keys for visiting next & previous windows
-    (global-set-key (kbd "<A-tab>") #'other-window)
-    (global-set-key (kbd "<A-S-tab>")
-                    #'(lambda () (interactive) (other-window -1)))
+  ;; Mapea ambas teclas 'Win' (izquierda y derecha) a Meta
+  (setq w32-lwindow-modifier 'meta)
+  (setq w32-rwindow-modifier 'meta)
 
-    ;; Keys for visiting next & previous frame
-    (global-set-key (kbd "M-`") #'other-frame)
-    (global-set-key (kbd "M-~") #'(lambda () (interactive) (other-frame -1)))
-
-    ;; sets fn-delete to be right-delete
-    (global-set-key [kp-delete] 'delete-char)
-    (menu-bar-mode 1)
-
-    ;; Enable mac option to create accented characters
-    (setq ns-alternate-modifier 'none)
-    (setq frame-resize-pixelwise t)
-    (setq ns-left-alternate-modifier 'none))
+  ;; Opcional: Si quieres que las teclas Alt sigan siendo Alt (o Meta también)
+  (setq w32-alt-modifier 'meta)))
 
 #+end_src
 
